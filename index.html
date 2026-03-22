@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        
+        :root {
+            --tl-blue: #24a1e0;
+            --tl-white: #ffffff;
+            --bg-dark: #121212; 
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .social-container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .social-btn {
+            color: var(--tl-white);
+            font-size: 40px;
+            text-decoration: none;
+            position: relative;
+            transition: all 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Resetting default margins/paddings */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* The Animation & Hover Effects */
+        .social-btn:hover {
+            color: var(--tl-blue);
+            transform: translateY(-10px) scale(1.2);
+            filter: drop-shadow(0 0 15px var(--tl-blue));
+        }
+
+        /* Subtle reflection/glow under the icon */
+        .social-btn::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--tl-blue);
+            bottom: -10px;
+            left: 0;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--tl-blue);
+        }
+
+        .social-btn:hover::after {
+            opacity: 1;
+            bottom: -5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="social-container">
+        <a href="https://www.instagram.com/technolabclub/" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/TechnoLabClub" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://www.linkedin.com/company/techno-lab-offical" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://chat.whatsapp.com/BTEKfdWBjFxEiIsFDBhyJI" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+</body>
+</html>
