@@ -3,77 +3,69 @@
 <head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <style>
-        
         :root {
-            --tl-blue: #24a1e0;
+            /* TechnoLab Logo Blue */
+            --tl-blue: #24a1e0; 
             --tl-white: #ffffff;
-            --bg-dark: #121212; 
         }
 
-        body {
-            background-color: var(--bg-dark);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+        /* Container setup - No background color here so it stays transparent */
+        .tl-social-wrapper {
+            display: inline-flex;
+            gap: 25px;
+            padding: 10px;
             margin: 0;
-            padding: 0;
-        }
-
-        .social-container {
-            display: flex;
-            gap: 30px;
         }
 
         .social-btn {
             color: var(--tl-white);
-            font-size: 40px;
+            font-size: 35px;
             text-decoration: none;
             position: relative;
-            transition: all 0.3s ease-in-out;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             display: flex;
             align-items: center;
             justify-content: center;
-            /* Resetting default margins/paddings */
             margin: 0;
             padding: 0;
+            /* Critical for visibility on white backgrounds: */
+            text-shadow: 0px 0px 3px rgba(0, 0, 0, 0.8);
         }
 
-        /* The Animation & Hover Effects */
+        /* Hover Animation: Scale + Glow + Color Shift */
         .social-btn:hover {
             color: var(--tl-blue);
-            transform: translateY(-10px) scale(1.2);
-            filter: drop-shadow(0 0 15px var(--tl-blue));
+            transform: scale(1.25) translateY(-5px);
+            /* Glow effect matches logo blue */
+            filter: drop-shadow(0 0 8px var(--tl-blue));
+            text-shadow: none; /* Remove dark shadow when glowing */
         }
 
-        /* Subtle reflection/glow under the icon */
-        .social-btn::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 2px;
-            background: var(--tl-blue);
-            bottom: -10px;
-            left: 0;
-            opacity: 0;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 10px var(--tl-blue);
-        }
-
-        .social-btn:hover::after {
-            opacity: 1;
-            bottom: -5px;
+        /* Optional: Smooth fade for the icon */
+        .social-btn i {
+            pointer-events: none;
         }
 
     </style>
 </head>
 <body>
 
-    <div class="social-container">
-        <a href="https://www.instagram.com/technolabclub/" class="social-btn"><i class="fab fa-instagram"></i></a>
-        <a href="https://x.com/TechnoLabClub" class="social-btn"><i class="fab fa-x-twitter"></i></a>
-        <a href="https://www.linkedin.com/company/techno-lab-offical" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://chat.whatsapp.com/BTEKfdWBjFxEiIsFDBhyJI" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+    <div class="tl-social-wrapper">
+        <a href="https://www.instagram.com/technolabclub/" class="social-btn" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://x.com/TechnoLabClub" class="social-btn" title="Twitter/X">
+            <i class="fab fa-x-twitter"></i>
+        </a>
+        <a href="https://www.linkedin.com/company/techno-lab-offical" class="social-btn" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://chat.whatsapp.com/BTEKfdWBjFxEiIsFDBhyJI" class="social-btn" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="technolabclub25@gmail.com" class="social-btn" title="Email">
+            <i class="fas fa-envelope"></i>
+        </a>
     </div>
 
 </body>
